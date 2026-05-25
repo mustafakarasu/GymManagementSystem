@@ -1,0 +1,10 @@
+namespace GymManagementSystem.Web.ViewModels.Equipment;
+
+public class EquipmentDetailViewModel
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string SerialNumber { get; set; } = string.Empty;
+    public DateTime PurchaseDate { get; set; }
+    public string StatusText { get; set; } = string.Empty;
+}

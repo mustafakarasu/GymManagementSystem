@@ -1,0 +1,31 @@
+@model GymManagementSystem.Web.ViewModels.HealthReports.HealthReportDetailViewModel
+
+@{
+    ViewData["Title"] = "Sağlık Raporu Detayı";
+}
+
+<h1>Sağlık Raporu Detayı</h1>
+
+<partial name="_AlertMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Üye</dt>
+    <dd class="col-sm-9">@Model.MemberName</dd>
+
+    <dt class="col-sm-3">Rapor Tarihi</dt>
+    <dd class="col-sm-9">@Model.ReportDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Son Geçerlilik</dt>
+    <dd class="col-sm-9">@Model.ExpireDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.StatusText</dd>
+
+    <dt class="col-sm-3">Açıklama</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

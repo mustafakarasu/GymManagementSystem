@@ -1,0 +1,28 @@
+@model GymManagementSystem.Web.ViewModels.Equipment.EquipmentDetailViewModel
+
+@{
+    ViewData["Title"] = "Spor Aleti Detayı";
+}
+
+<h1>Spor Aleti Detayı</h1>
+
+<partial name="_AlertMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Ad</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">Seri No</dt>
+    <dd class="col-sm-9">@Model.SerialNumber</dd>
+
+    <dt class="col-sm-3">Satın Alma Tarihi</dt>
+    <dd class="col-sm-9">@Model.PurchaseDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.StatusText</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

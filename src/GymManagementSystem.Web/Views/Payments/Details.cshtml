@@ -1,0 +1,37 @@
+@model GymManagementSystem.Web.ViewModels.Payments.PaymentDetailViewModel
+
+@{
+    ViewData["Title"] = "Ödeme Detayı";
+}
+
+<h1>Ödeme Detayı</h1>
+
+<partial name="_AlertMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Üye</dt>
+    <dd class="col-sm-9">@Model.MemberName</dd>
+
+    <dt class="col-sm-3">Abonelik</dt>
+    <dd class="col-sm-9">@Model.SubscriptionText</dd>
+
+    <dt class="col-sm-3">Tutar</dt>
+    <dd class="col-sm-9">@Model.Amount</dd>
+
+    <dt class="col-sm-3">Ödeme Tarihi</dt>
+    <dd class="col-sm-9">@Model.PaymentDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Yöntem</dt>
+    <dd class="col-sm-9">@Model.PaymentMethodText</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.StatusText</dd>
+
+    <dt class="col-sm-3">Açıklama</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>

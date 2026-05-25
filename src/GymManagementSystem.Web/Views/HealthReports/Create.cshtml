@@ -1,0 +1,47 @@
+@model GymManagementSystem.Web.ViewModels.HealthReports.HealthReportCreateViewModel
+
+@{
+    ViewData["Title"] = "Yeni Sağlık Raporu";
+}
+
+<h1>Yeni Sağlık Raporu</h1>
+
+<partial name="_AlertMessages" />
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="MemberId" class="form-label">Üye</label>
+        <select asp-for="MemberId" asp-items="Model.Members" class="form-select">
+            <option value="">Seçiniz</option>
+        </select>
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReportDate" class="form-label"></label>
+        <input asp-for="ReportDate" type="date" class="form-control" />
+        <span asp-validation-for="ReportDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ExpireDate" class="form-label"></label>
+        <input asp-for="ExpireDate" type="date" class="form-control" />
+        <span asp-validation-for="ExpireDate" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

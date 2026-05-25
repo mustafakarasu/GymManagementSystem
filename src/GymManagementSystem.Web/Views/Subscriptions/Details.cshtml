@@ -1,0 +1,31 @@
+@model GymManagementSystem.Web.ViewModels.Subscriptions.SubscriptionDetailViewModel
+
+@{
+    ViewData["Title"] = "Abonelik Detayı";
+}
+
+<h1>Abonelik Detayı</h1>
+
+<partial name="_AlertMessages" />
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Üye</dt>
+    <dd class="col-sm-9">@Model.MemberName</dd>
+
+    <dt class="col-sm-3">Paket</dt>
+    <dd class="col-sm-9">@Model.SubscriptionPlanName</dd>
+
+    <dt class="col-sm-3">Başlangıç</dt>
+    <dd class="col-sm-9">@Model.StartDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Bitiş</dt>
+    <dd class="col-sm-9">@Model.EndDate.ToString("dd.MM.yyyy")</dd>
+
+    <dt class="col-sm-3">Durum</dt>
+    <dd class="col-sm-9">@Model.StatusText</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
